@@ -1039,6 +1039,156 @@
           initParticles();
         });
       })();
+
+      // Google Sheet 即時同步
+      (function () {
+        var SHEET_ID = "138jAqcg_ON-s4THIwjMaq3odZidYxsQf89k9tLDnDB0";
+        var URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&_t=" + Date.now();
+
+        function esc(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function renderBullets(text) {
+          if (!text) return "";
+          var items = String(text).split("|").map(function (s) { return s.trim(); }).filter(Boolean);
+          if (!items.length) return "";
+          return items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
+        }
+
+        fetch(URL)
+          .then(function (res) { return res.text(); })
+          .then(function (text) {
+            var match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);/);
+            if (!match) return;
+            var json = JSON.parse(match[1]);
+            var table = json.table;
+            if (!table || !table.rows || table.rows.length === 0) return;
+
+            var cols = (table.cols || []).map(function (c) { return (c.label || "").trim().toLowerCase(); });
+            var rows = table.rows.map(function (r) {
+              var obj = {};
+              (r.c || []).forEach(function (cell, idx) {
+                var key = cols[idx] || ("col" + idx);
+                obj[key] = cell && cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : "";
+              });
+              return obj;
+            });
+
+            // 若第一列是標題列（section === "section"），略過
+            if (rows.length && rows[0].section === "section") rows.shift();
+            if (!rows.length) return;
+
+            var grouped = { profile: [], skill: [], experience: [], education: [], milestone: [], language: [], other: [] };
+            rows.forEach(function (row) {
+              var sec = (row.section || "").toLowerCase();
+              if (grouped[sec]) grouped[sec].push(row);
+            });
+
+            // 1. Profile
+            if (grouped.profile.length) {
+              var p = grouped.profile[0];
+              var h1 = document.querySelector(".hero h1");
+              if (h1 && (p.title_zh || p.title_en)) {
+                h1.innerHTML =
+                  '<span data-lang="zh">你好，我是<br /><span>' + esc(p.title_zh || p.title_en) + '。</span></span>' +
+                  '<span data-lang="en">Hi, I\'m<br /><span>' + esc(p.title_en || p.title_zh) + '.</span></span>';
+              }
+              var pZh = document.querySelector('.hero p[data-lang="zh"]');
+              var pEn = document.querySelector('.hero p[data-lang="en"]');
+              if (pZh && p.desc_zh) pZh.textContent = p.desc_zh;
+              if (pEn && p.desc_en) pEn.textContent = p.desc_en;
+              var roleZh = document.querySelector('.profile-card strong[data-lang="zh"]');
+              var roleEn = document.querySelector('.profile-card strong[data-lang="en"]');
+              if (roleZh && p.org_zh) roleZh.textContent = p.org_zh;
+              if (roleEn && p.org_en) roleEn.textContent = p.org_en;
+            }
+
+            // 2. Skills
+            if (grouped.skill.length) {
+              var skillsEl = document.querySelector("#skills .skills");
+              if (skillsEl) {
+                skillsEl.innerHTML = grouped.skill.map(function (s) {
+                  return '<span class="skill" data-lang="zh">' + esc(s.title_zh || s.title_en) + '</span>' +
+                         '<span class="skill" data-lang="en">' + esc(s.title_en || s.title_zh) + '</span>';
+                }).join("");
+              }
+            }
+
+            // 3. Experience
+            if (grouped.experience.length) {
+              var expEl = document.querySelector("#experience .timeline");
+              if (expEl) {
+                expEl.innerHTML = grouped.experience.map(function (e) {
+                  var ulZh = renderBullets(e.desc_zh);
+                  var ulEn = renderBullets(e.desc_en || e.desc_zh);
+                  return (
+                    '<article class="card job reveal is-visible">' +
+                      '<div>' +
+                        '<div class="job-date"><span data-lang="zh">' + esc(e.date_zh || e.date_en) + '</span><span data-lang="en">' + esc(e.date_en || e.date_zh) + '</span></div>' +
+                        '<div class="job-loc"><span data-lang="zh">' + esc(e.location_zh || e.location_en) + '</span><span data-lang="en">' + esc(e.location_en || e.location_zh) + '</span></div>' +
+                      '</div>' +
+                      '<div>' +
+                        '<h3 data-lang="zh">' + esc(e.title_zh || e.title_en) + '</h3>' +
+                        '<h3 data-lang="en">' + esc(e.title_en || e.title_zh) + '</h3>' +
+                        '<div class="company"><span data-lang="zh">' + esc(e.org_zh || e.org_en) + '</span><span data-lang="en">' + esc(e.org_en || e.org_zh) + '</span></div>' +
+                        (ulZh ? '<ul data-lang="zh">' + ulZh + '</ul>' : '') +
+                        (ulEn ? '<ul data-lang="en">' + ulEn + '</ul>' : '') +
+                      '</div>' +
+                    '</article>'
+                  );
+                }).join("");
+              }
+            }
+
+            // 4. Education
+            if (grouped.education.length) {
+              var eduEl = document.querySelector("#education .timeline");
+              if (eduEl) {
+                eduEl.innerHTML = grouped.education.map(function (ed) {
+                  return (
+                    '<article class="card job reveal is-visible">' +
+                      '<div>' +
+                        '<div class="job-date"><span data-lang="zh">' + esc(ed.date_zh || ed.date_en) + '</span><span data-lang="en">' + esc(ed.date_en || ed.date_zh) + '</span></div>' +
+                        '<div class="job-loc"><span data-lang="zh">' + esc(ed.location_zh || ed.location_en) + '</span><span data-lang="en">' + esc(ed.location_en || ed.location_zh) + '</span></div>' +
+                      '</div>' +
+                      '<div>' +
+                        '<h3 data-lang="zh">' + esc(ed.title_zh || ed.title_en) + '</h3>' +
+                        '<h3 data-lang="en">' + esc(ed.title_en || ed.title_zh) + '</h3>' +
+                        '<div class="company"><span data-lang="zh">' + esc(ed.org_zh || ed.org_en) + '</span><span data-lang="en">' + esc(ed.org_en || ed.org_zh) + '</span></div>' +
+                      '</div>' +
+                    '</article>'
+                  );
+                }).join("");
+              }
+            }
+
+            // 5. Milestones
+            if (grouped.milestone.length) {
+              var msEl = document.querySelector("#milestones .projects");
+              if (msEl) {
+                msEl.innerHTML = grouped.milestone.map(function (m) {
+                  return (
+                    '<article class="card project reveal is-visible">' +
+                      '<div class="number"><span data-lang="zh">' + esc(m.date_zh || m.date_en) + '</span><span data-lang="en">' + esc(m.date_en || m.date_zh) + '</span></div>' +
+                      '<h3 data-lang="zh">' + esc(m.title_zh || m.title_en) + '</h3>' +
+                      '<h3 data-lang="en">' + esc(m.title_en || m.title_zh) + '</h3>' +
+                      '<p data-lang="zh">' + esc(m.desc_zh || m.desc_en) + '</p>' +
+                      '<p data-lang="en">' + esc(m.desc_en || m.desc_zh) + '</p>' +
+                    '</article>'
+                  );
+                }).join("");
+              }
+            }
+          })
+          .catch(function () {
+            // 若無法讀取 Google Sheet，保留頁面預設靜態內容
+          });
+      })();
     </script>
   </body>
 </html>

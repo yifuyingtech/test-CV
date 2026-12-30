@@ -1,0 +1,32 @@
+section,date_zh,date_en,location_zh,location_en,title_zh,title_en,org_zh,org_en,desc_zh,desc_en
+profile,,,,,伊隆・馬斯克,Elon Musk,SpaceX / Tesla / xAI 創辦人暨執行長,Founder & CEO at SpaceX / Tesla / xAI,"企業家、工程師與發明家。專注於太空探索、電動車與永續能源、人工智慧與腦機介面等領域，致力於透過第一原理思考推動人類未來的科技發展。","Entrepreneur, engineer, and inventor focused on space exploration, electric vehicles, sustainable energy, artificial intelligence, and brain–computer interfaces through first-principles thinking."
+skill,,,,,創業,Entrepreneurship,,,,
+skill,,,,,產品策略,Product strategy,,,,
+skill,,,,,火箭工程,Rocket engineering,,,,
+skill,,,,,電動車,Electric vehicles,,,,
+skill,,,,,電池與儲能,Batteries & energy storage,,,,
+skill,,,,,太陽能,Solar energy,,,,
+skill,,,,,軟體開發,Software development,,,,
+skill,,,,,人工智慧,Artificial intelligence,,,,
+skill,,,,,製造與量產,Manufacturing at scale,,,,
+skill,,,,,第一原理思考,First-principles thinking,,,,
+skill,,,,,物理學,Physics,,,,
+skill,,,,,經濟學,Economics,,,,
+skill,,,,,募資,Fundraising,,,,
+skill,,,,,團隊領導,Leadership,,,,
+experience,2023 – 至今,2023 – present,美國,USA,創辦人,Founder,xAI,xAI,2023 年成立人工智慧公司 xAI|推出對話式 AI「Grok」,Founded the artificial-intelligence company xAI in 2023|Launched the conversational AI “Grok”
+experience,2022 – 至今,2022 – present,美國舊金山,San Francisco, USA,擁有者、執行董事長暨技術長,Owner, Executive Chairman & CTO,X（原 Twitter）,X (formerly Twitter),2022 年 10 月以約 440 億美元收購 Twitter|2023 年將平台更名為 X,Acquired Twitter for about US$44 billion in October 2022|Rebranded the platform as X in 2023
+experience,2016 – 至今,2016 – present,美國,USA,共同創辦人,Co-founder,Neuralink,Neuralink,共同創辦腦機介面公司，開發植入式腦機介面裝置,Co-founded a company developing implantable brain–computer interfaces
+experience,2016 – 至今,2016 – present,美國,USA,創辦人,Founder,The Boring Company,The Boring Company,創辦地下隧道與基礎建設公司，開發地下交通系統,Founded a tunnel-construction company for underground transit systems
+experience,2004 – 至今,2004 – present,美國加州／德州,California / Texas, USA,執行長、產品架構師（2004 年加入，2008 年起任執行長）,CEO & Product Architect (joined 2004; CEO since 2008),Tesla,Tesla,2004 年領投 A 輪募資並出任董事長，2008 年接任執行長|推動 Roadster、Model S、Model X、Model 3、Model Y 與 Cybertruck 等電動車量產|擴展電池儲能與太陽能業務,Led the Series A round and became chairman in 2004; became CEO in 2008|Oversaw mass production of the Roadster, Model S, Model X, Model 3, Model Y, and Cybertruck|Expanded battery energy-storage and solar businesses
+experience,2002 – 至今,2002 – present,美國加州霍桑／德州,Hawthorne, CA / Texas, USA,創辦人、執行長暨總工程師,Founder, CEO & Chief Engineer,SpaceX,SpaceX,2002 年創辦太空運輸公司 SpaceX|領導開發 Falcon 1、Falcon 9、Falcon Heavy、Dragon 與 Starship 火箭及太空船|完成首次民營液體燃料火箭進入軌道（2008）|完成首次軌道級火箭推進器垂直回收（2015）|透過 Crew Dragon 載運 NASA 太空人前往國際太空站（2020）|建立 Starlink 衛星網路服務,Founded the space-transport company SpaceX in 2002|Led development of Falcon 1, Falcon 9, Falcon Heavy, Dragon, and Starship|Achieved the first privately developed liquid-fuel rocket to reach orbit (2008)|First propulsive landing of an orbital-class rocket booster (2015)|Flew NASA astronauts to the ISS aboard Crew Dragon (2020)|Built the Starlink satellite internet service
+experience,1999 – 2002,1999 – 2002,美國加州帕羅奧圖,Palo Alto, California, USA,共同創辦人,Co-founder,X.com／PayPal,X.com / PayPal,1999 年共同創辦線上金融服務公司 X.com|2000 年與 Confinity 合併，後來更名為 PayPal|2002 年 eBay 以 15 億美元收購 PayPal,Co-founded the online financial services company X.com in 1999|Merged with Confinity in 2000; the company was later renamed PayPal|PayPal was acquired by eBay for US$1.5 billion in 2002
+experience,1995 – 1999,1995 – 1999,美國加州帕羅奧圖,Palo Alto, California, USA,共同創辦人,Co-founder,Zip2,Zip2,共同創辦 Zip2，替報社提供線上城市指南與地圖軟體|1999 年 Compaq 以約 3.07 億美元收購 Zip2,Co-founded Zip2, which provided online city guides and mapping software to newspapers|Zip2 was acquired by Compaq for about US$307 million in 1999
+education,1992 – 1997,1992 – 1997,美國費城,Philadelphia, USA,物理學學士、經濟學學士（華頓商學院）,B.A. in Physics; B.S. in Economics (Wharton School),賓夕法尼亞大學,University of Pennsylvania,,
+education,1995,1995,美國加州,California, USA,材料科學博士班（入學兩天後離開，投入創業）,Ph.D. programme in materials science (left after two days to start a company),史丹佛大學,Stanford University,,
+education,1990 – 1992,1990 – 1992,加拿大安大略省京斯頓,Kingston, Ontario, Canada,大學部（之後轉學至賓夕法尼亞大學）,Undergraduate studies (transferred to the University of Pennsylvania),皇后大學,Queen's University,,
+milestone,2008 / 2015,2008 / 2015,,,民營火箭進入軌道與回收,Private Orbital Rocket & Recovery,,,2008 年 Falcon 1 成為首枚進入軌道的民營液體燃料火箭；2015 年 Falcon 9 完成首次軌道級推進器垂直回收。,Falcon 1 became the first privately developed liquid-fuel rocket to reach orbit (2008); Falcon 9 achieved the first propulsive booster landing (2015).
+milestone,2020,2020,,,商業載人太空任務,Commercial Crew Mission,,,透過 SpaceX Crew Dragon 成功載運 NASA 太空人前往國際太空站，開啟商業載人航太新紀元。,Flew NASA astronauts to the International Space Station aboard SpaceX Crew Dragon, opening a new era of commercial spaceflight.
+milestone,2004 – 至今,2004 – present,,,加速全球轉向永續能源,Accelerating Sustainable Energy,,,領導 Tesla 量產多款電動車並擴展電池儲能與太陽能業務，同時建立 Starlink 全球衛星網路服務。,Led Tesla's mass production of EVs, battery storage, and solar solutions while building the Starlink satellite internet network.
+language,,,,,英語（母語）,English (Native),,,,
+other,,,,,出生於南非普利托利亞（1971 年 6 月 28 日），擁有南非、加拿大與美國國籍。,Born in Pretoria, South Africa (June 28, 1971); holds South African, Canadian, and U.S. citizenship.,,,,
