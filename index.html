@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>伊隆・馬斯克｜履歷範例</title>
+    <meta name="description" content="伊隆・馬斯克（Elon Musk）的履歷範例，教學用，依公開資料整理。" />
+    <link rel="icon" href="./favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ---- Dark Mode (default) ---- */
+      :root {
+        --text: #e6edf3;
+        --text-secondary: #9198a1;
+        --text-muted: #656d76;
+        --bg: #0d1117;
+        --bg-raised: #161b22;
+        --border: #21262d;
+        --border-light: #30363d;
+        --accent: #58a6ff;
+        --accent-glow: rgba(88, 166, 255, 0.15);
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      /* ---- Light Mode ---- */
+      body.light {
+        --text: #1f2328;
+        --text-secondary: #57606a;
+        --text-muted: #8c959f;
+        --bg: #f6f8fa;
+        --bg-raised: #ffffff;
+        --border: #d0d7de;
+        --border-light: #afb8c1;
+        --accent: #0969da;
+        --accent-glow: rgba(9, 105, 218, 0.1);
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* ---- Dyslexia-friendly base typography ---- */
+      body {
+        font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.85;
+        letter-spacing: 0.03em;
+        word-spacing: 0.06em;
+        font-feature-settings:
+          "kern" 1,
+          "calt" 1;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      /* ---- Language visibility ---- */
+      /* EN elements hidden by default */
+      [data-lang="en"] {
+        display: none !important;
+      }
+      /* In EN mode: hide ZH, show EN */
+      body.en [data-lang="zh"] {
+        display: none !important;
+      }
+      body.en [data-lang="en"] {
+        display: revert !important;
+      }
+      /* Exception: flex elements that need their display type restored */
+      body.en div.section-title[data-lang="en"] {
+        display: flex !important;
+      }
+
+      /* ---- Top Bar ---- */
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 20px;
+        pointer-events: none;
+      }
+
+      .top-bar > * {
+        pointer-events: auto;
+      }
+
+      /* ---- Lang Toggle ---- */
+      .lang-toggle {
+        display: flex;
+        background: var(--bg-raised);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 100px;
+        overflow: hidden;
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow);
+      }
+
+      .lang-toggle button {
+        padding: 8px 14px;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        letter-spacing: 0.08em;
+      }
+
+      .lang-toggle button.active {
+        background: var(--accent);
+        color: #fff;
+        border-radius: 100px;
+      }
+
+      .lang-toggle button:hover:not(.active) {
+        color: var(--text);
+      }
+
+      /* ---- Icon Buttons in top bar ---- */
+      .top-btn {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--bg-raised);
+        border: 1px solid var(--border-light);
+        border-radius: 100px;
+        padding: 8px 16px;
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .top-btn:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .top-btn:hover svg {
+        fill: var(--accent);
+      }
+
+      .top-btn svg {
+        width: 14px;
+        height: 14px;
+        fill: var(--text-secondary);
+        transition: fill 0.2s;
+        flex-shrink: 0;
+      }
+
+      /* ---- Hero ---- */
+      .hero {
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 116px 24px 80px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-inner {
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease both;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-avatar {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--border-light);
+        margin: 0 auto 28px;
+        display: block;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+      }
+
+      .hero-avatar:hover {
+        transform: scale(1.04);
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        word-spacing: normal;
+        margin-bottom: 10px;
+        line-height: 1.15;
+        color: var(--text);
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .hero-contact {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 32px;
+      }
+
+      .hero-contact a,
+      .hero-contact > span {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        transition: color 0.2s;
+        font-weight: 500;
+      }
+
+      .hero-contact a:hover {
+        color: var(--accent);
+      }
+      .hero-contact a:hover svg {
+        fill: var(--accent);
+      }
+
+      .hero-contact svg {
+        width: 15px;
+        height: 15px;
+        fill: var(--text-muted);
+        flex-shrink: 0;
+        transition: fill 0.2s;
+      }
+
+      /* ---- CTA Buttons ---- */
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 32px;
+      }
+
+      .btn-primary {
+        padding: 12px 26px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.88;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px var(--accent-glow);
+      }
+
+      .btn-secondary {
+        padding: 12px 26px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-secondary:hover {
+        color: var(--text);
+        border-color: var(--text-muted);
+        transform: translateY(-2px);
+      }
+
+      /* ---- Contact Modal ---- */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal {
+        background: var(--bg-raised);
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        padding: 36px 32px 32px;
+        max-width: 460px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        position: relative;
+        transform: translateY(24px) scale(0.97);
+        transition: transform 0.25s ease;
+      }
+
+      .modal-overlay.open .modal {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        font-size: 0;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 8px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+      }
+
+      .modal-close:hover {
+        color: var(--text);
+        background: var(--bg);
+        border-color: var(--border);
+      }
+
+      .modal-close svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      .modal h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+
+      .modal-subtitle {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 26px;
+        line-height: 1.5;
+      }
+
+      .modal-contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .modal-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.2s;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .modal-contact-item:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+
+      .modal-contact-item:hover .modal-icon {
+        background: var(--accent-glow);
+      }
+      .modal-contact-item:hover .modal-icon svg {
+        fill: var(--accent);
+      }
+
+      .modal-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+
+      .modal-icon svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-muted);
+        transition: fill 0.2s;
+      }
+
+      .modal-contact-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .modal-contact-label {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+      .modal-contact-value {
+        font-size: 0.88rem;
+        color: inherit;
+        font-weight: 600;
+      }
+
+      /* ---- Container ---- */
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          padding: 0 32px;
+        }
+      }
+
+      /* ---- Section ---- */
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .section-alt {
+        background: var(--bg-raised);
+      }
+
+      /* ---- Skill Tags ---- */
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skill-tag {
+        background: var(--bg-raised);
+        color: var(--text-secondary);
+        padding: 8px 16px;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+        cursor: default;
+      }
+
+      .skill-tag:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-glow);
+        transform: translateY(-2px);
+      }
+
+      /* ---- Timeline ---- */
+      .timeline-item {
+        position: relative;
+        padding-left: 32px;
+        padding-bottom: 48px;
+        border-left: 2px solid var(--border);
+      }
+
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        background: var(--border-light);
+        border-radius: 50%;
+        border: 3px solid var(--bg);
+        transition: background-color 0.2s;
+      }
+
+      .section-alt .timeline-item::before {
+        border-color: var(--bg-raised);
+      }
+      .timeline-item:first-child::before {
+        background: var(--accent);
+      }
+      .timeline-item:hover::before {
+        background: var(--accent);
+      }
+
+      .timeline-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+
+      .timeline-date {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+      }
+      .timeline-location {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .timeline-role {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+
+      .timeline-company {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+
+      .timeline-desc {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.9;
+      }
+      .timeline-desc ul {
+        margin-top: 6px;
+        padding-left: 18px;
+      }
+      .timeline-desc li {
+        margin-bottom: 5px;
+      }
+
+      /* ---- Language Cards ---- */
+      .languages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 12px;
+      }
+
+      .lang-card {
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+        transition: all 0.2s;
+      }
+
+      .lang-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-light);
+        box-shadow: var(--shadow);
+      }
+      .lang-card .name {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 3px;
+        font-size: 0.95rem;
+      }
+      .lang-card .level {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+      .lang-dots {
+        display: flex;
+        gap: 5px;
+      }
+
+      .lang-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--border-light);
+      }
+
+      .lang-dots span.filled {
+        background: var(--accent);
+      }
+
+      /* ---- Reference Cards ---- */
+      .refs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 14px;
+      }
+
+      .ref-card {
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px 22px;
+        transition: all 0.2s;
+      }
+
+      .ref-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-light);
+        box-shadow: var(--shadow);
+      }
+
+      .ref-header {
+        margin-bottom: 14px;
+      }
+      .ref-name {
+        font-weight: 700;
+        color: var(--text);
+        font-size: 0.975rem;
+        margin-bottom: 2px;
+      }
+      .ref-company {
+        font-size: 0.8rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .ref-divider {
+        height: 1px;
+        background: var(--border);
+        margin-bottom: 14px;
+      }
+
+      .ref-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .ref-contact a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.825rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        word-break: break-all;
+      }
+
+      .ref-contact a:hover {
+        color: var(--accent);
+      }
+      .ref-contact a:hover svg {
+        fill: var(--accent);
+      }
+
+      .ref-contact svg {
+        width: 13px;
+        height: 13px;
+        fill: var(--text-muted);
+        flex-shrink: 0;
+        transition: fill 0.2s;
+      }
+
+      /* ---- Extras ---- */
+      .extras-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .extra-tag {
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.2s;
+      }
+
+      .extra-tag:hover {
+        border-color: var(--border-light);
+        color: var(--text);
+      }
+
+      .extra-tag svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--accent);
+        flex-shrink: 0;
+      }
+
+      /* ---- Footer ---- */
+      .footer {
+        background: var(--bg);
+        color: var(--text-muted);
+        text-align: center;
+        padding: 36px 24px;
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+      }
+
+      /* ================================================================
+     PRINT STYLES
+     ================================================================ */
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        body {
+          background: #fff !important;
+          color: #111 !important;
+          font-size: 10.5px;
+          line-height: 1.55;
+          word-spacing: normal;
+          letter-spacing: normal;
+        }
+
+        .top-bar,
+        .hero-cta,
+        .modal-overlay,
+        .footer {
+          display: none !important;
+        }
+
+        /* Hero */
+        .hero {
+          padding: 24px 24px 18px !important;
+          background: #111 !important;
+          border-bottom: none !important;
+        }
+
+        .hero-avatar {
+          width: 72px !important;
+          height: 72px !important;
+          margin-bottom: 10px !important;
+        }
+        .hero h1 {
+          font-size: 1.5rem !important;
+          color: #fff !important;
+          margin-bottom: 2px !important;
+        }
+        .hero .subtitle {
+          font-size: 0.82rem !important;
+          color: #bbb !important;
+        }
+        .hero-contact {
+          margin-top: 10px !important;
+          gap: 14px !important;
+          flex-wrap: wrap !important;
+        }
+        .hero-contact a,
+        .hero-contact > span {
+          font-size: 0.68rem !important;
+          color: rgba(255, 255, 255, 0.65) !important;
+          gap: 5px !important;
+        }
+        .hero-contact svg {
+          fill: rgba(255, 255, 255, 0.45) !important;
+          width: 11px !important;
+          height: 11px !important;
+        }
+
+        /* Layout */
+        .container {
+          max-width: 100% !important;
+          padding: 0 20px !important;
+        }
+        .section {
+          padding: 14px 0 !important;
+        }
+        .section-alt {
+          background: #fff !important;
+        }
+        .section-title {
+          margin-bottom: 10px !important;
+          font-size: 0.65rem !important;
+          color: #555 !important;
+          letter-spacing: 2px !important;
+        }
+        .section-title::after {
+          background: #ccc !important;
+        }
+
+        /* Skills */
+        .skills-grid {
+          gap: 4px !important;
+        }
+        .skill-tag {
+          background: #fff !important;
+          color: #333 !important;
+          border: 1px solid #ccc !important;
+          padding: 2px 8px !important;
+          font-size: 0.68rem !important;
+          border-radius: 4px !important;
+        }
+
+        /* Timeline */
+        .timeline-item {
+          padding-bottom: 10px !important;
+          padding-left: 18px !important;
+          border-left: 1px solid #ccc !important;
+          page-break-inside: avoid;
+        }
+        .timeline-item::before {
+          left: -5px !important;
+          width: 9px !important;
+          height: 9px !important;
+          background: #777 !important;
+          border-color: #fff !important;
+          border-width: 2px !important;
+        }
+        .timeline-role {
+          font-size: 0.9rem !important;
+          color: #111 !important;
+          margin-bottom: 1px !important;
+        }
+        .timeline-company {
+          font-size: 0.72rem !important;
+          color: #444 !important;
+          margin-bottom: 4px !important;
+        }
+        .timeline-date {
+          font-size: 0.68rem !important;
+          color: #333 !important;
+        }
+        .timeline-location {
+          font-size: 0.68rem !important;
+          color: #666 !important;
+        }
+        .timeline-desc {
+          font-size: 0.73rem !important;
+          color: #333 !important;
+          line-height: 1.5 !important;
+        }
+        .timeline-desc ul {
+          padding-left: 14px !important;
+        }
+        .timeline-desc li {
+          margin-bottom: 2px !important;
+        }
+
+        /* Language cards */
+        .languages-grid {
+          gap: 5px !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+        }
+        .lang-card {
+          background: #fff !important;
+          border: 1px solid #ddd !important;
+          padding: 7px 10px !important;
+          border-radius: 6px !important;
+        }
+        .lang-card .name {
+          font-size: 0.78rem !important;
+          color: #111 !important;
+        }
+        .lang-card .level {
+          font-size: 0.62rem !important;
+          color: #666 !important;
+          margin-bottom: 6px !important;
+        }
+        .lang-dots span {
+          background: #ddd !important;
+          width: 7px !important;
+          height: 7px !important;
+        }
+        .lang-dots span.filled {
+          background: #333 !important;
+        }
+
+        /* Extras */
+        .extras-list {
+          gap: 5px !important;
+        }
+        .extra-tag {
+          background: #fff !important;
+          border: 1px solid #ddd !important;
+          color: #333 !important;
+          padding: 5px 12px !important;
+          font-size: 0.72rem !important;
+          border-radius: 6px !important;
+          break-inside: avoid;
+        }
+        .extra-tag svg {
+          fill: #555 !important;
+          width: 12px !important;
+          height: 12px !important;
+        }
+
+        /* References - clean 2-column grid */
+        .refs-grid {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+          gap: 8px !important;
+        }
+        .ref-card {
+          background: #fff !important;
+          border: 1px solid #ddd !important;
+          padding: 10px 13px !important;
+          border-radius: 8px !important;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        .ref-name {
+          font-size: 0.82rem !important;
+          color: #111 !important;
+        }
+        .ref-company {
+          font-size: 0.7rem !important;
+          color: #555 !important;
+        }
+        .ref-divider {
+          background: #e5e5e5 !important;
+          margin: 8px 0 !important;
+        }
+        .ref-contact a {
+          font-size: 0.68rem !important;
+          color: #333 !important;
+          gap: 5px !important;
+        }
+        .ref-contact svg {
+          fill: #666 !important;
+          width: 11px !important;
+          height: 11px !important;
+        }
+
+        @page {
+          margin: 12mm 14mm;
+          size: A4;
+        }
+      }
+
+      /* ---- Responsive ---- */
+      @media (max-width: 768px) {
+        .refs-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero {
+          padding: 90px 16px 50px;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero-contact {
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+        }
+        .hero-cta {
+          flex-direction: column;
+          align-items: center;
+        }
+        .top-bar {
+          padding: 12px 12px;
+          gap: 6px;
+        }
+        .top-btn span {
+          display: none;
+        }
+        .top-btn {
+          padding: 9px 11px;
+        }
+        .top-btn svg {
+          width: 16px;
+          height: 16px;
+        }
+        .languages-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .refs-grid {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 40px 0;
+        }
+        .modal {
+          padding: 28px 20px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== 頂端工具列 ===== -->
+    <div class="top-bar">
+      <button class="top-btn" onclick="window.print()" aria-label="下載履歷"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg><span data-lang="zh">下載履歷</span><span data-lang="en">Download CV</span></button>
+      <div class="lang-toggle">
+        <button id="btnZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="top-btn" id="themeToggle" onclick="toggleTheme()" aria-label="切換深淺色">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10A5 5 0 0012 7zM2 13h2a1 1 0 000-2H2a1 1 0 000 2zm18 0h2a1 1 0 000-2h-2a1 1 0 000 2zM11 2v2a1 1 0 002 0V2a1 1 0 00-2 0zm0 18v2a1 1 0 002 0v-2a1 1 0 00-2 0zM5.99 4.58a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06z" /></svg>
+        <span id="themeLabel" data-lang="zh">淺色模式</span><span id="themeLabelEn" data-lang="en">Light mode</span>
+      </button>
+    </div>
+
+    <!-- ===== 聯絡視窗 ===== -->
+    <div class="modal-overlay" id="contactModal" onclick="if (event.target === this) closeContactModal();">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="modal-close" onclick="closeContactModal()" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg></button>
+        <h2 data-lang="zh">公開連結</h2><h2 data-lang="en">Public links</h2>
+        <p class="modal-subtitle" data-lang="zh">這是教學用的範例履歷，只列出公開的官方網站與帳號。</p><p class="modal-subtitle" data-lang="en">This is a sample résumé for teaching; only public official sites and accounts are listed.</p>
+        <div class="modal-contact-list"><a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer" class="modal-contact-item"><div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
+<div class="modal-contact-text"><span class="modal-contact-label"><span data-lang="zh">X（原 Twitter）</span><span data-lang="en">X (formerly Twitter)</span></span><span class="modal-contact-value">x.com/elonmusk</span></div></a><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer" class="modal-contact-item"><div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
+<div class="modal-contact-text"><span class="modal-contact-label"><span data-lang="zh">Tesla 官方網站</span><span data-lang="en">Tesla website</span></span><span class="modal-contact-value">tesla.com</span></div></a><a href="https://www.spacex.com" target="_blank" rel="noopener noreferrer" class="modal-contact-item"><div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
+<div class="modal-contact-text"><span class="modal-contact-label"><span data-lang="zh">SpaceX 官方網站</span><span data-lang="en">SpaceX website</span></span><span class="modal-contact-value">spacex.com</span></div></a></div>
+      </div>
+    </div>
+
+    <!-- ===== 個人簡介 ===== -->
+    <header class="hero">
+      <div class="hero-inner">
+        <img class="hero-avatar" src="./php00T0an.jpg" alt="伊隆・馬斯克的照片" onerror="this.style.display = 'none'" />
+        <h1 data-lang="zh">伊隆・馬斯克</h1><h1 data-lang="en">Elon Musk</h1>
+        <div class="subtitle" data-lang="zh">企業家｜Tesla 執行長、SpaceX 創辦人暨執行長</div><div class="subtitle" data-lang="en">Entrepreneur | CEO of Tesla, Founder &amp; CEO of SpaceX</div>
+        <div class="hero-contact">
+          <span><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" /></svg><span data-lang="zh">美國德州</span><span data-lang="en">Texas, USA</span></span>
+          <a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg> x.com/elonmusk</a><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg> tesla.com</a><a href="https://www.spacex.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg> spacex.com</a>
+        </div>
+        <div class="hero-cta">
+          <button onclick="openContactModal()" class="btn-primary"><svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg><span data-lang="zh">公開連結</span><span data-lang="en">Public links</span></button>
+          <a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer" class="btn-secondary"><svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg><span data-lang="zh">X 個人頁面</span><span data-lang="en">Profile on X</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== 專長 ===== -->
+    <div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">專長</div><div class="section-title" data-lang="en">Skills</div>
+      <div class="skills-grid"><span class="skill-tag" data-lang="zh">創業</span><span class="skill-tag" data-lang="en">Entrepreneurship</span><span class="skill-tag" data-lang="zh">產品策略</span><span class="skill-tag" data-lang="en">Product strategy</span><span class="skill-tag" data-lang="zh">火箭工程</span><span class="skill-tag" data-lang="en">Rocket engineering</span><span class="skill-tag" data-lang="zh">電動車</span><span class="skill-tag" data-lang="en">Electric vehicles</span><span class="skill-tag" data-lang="zh">電池與儲能</span><span class="skill-tag" data-lang="en">Batteries &amp; energy storage</span><span class="skill-tag" data-lang="zh">太陽能</span><span class="skill-tag" data-lang="en">Solar energy</span><span class="skill-tag" data-lang="zh">軟體開發</span><span class="skill-tag" data-lang="en">Software development</span><span class="skill-tag" data-lang="zh">人工智慧</span><span class="skill-tag" data-lang="en">Artificial intelligence</span><span class="skill-tag" data-lang="zh">製造與量產</span><span class="skill-tag" data-lang="en">Manufacturing at scale</span><span class="skill-tag" data-lang="zh">第一原理思考</span><span class="skill-tag" data-lang="en">First-principles thinking</span><span class="skill-tag" data-lang="zh">物理學</span><span class="skill-tag" data-lang="en">Physics</span><span class="skill-tag" data-lang="zh">經濟學</span><span class="skill-tag" data-lang="en">Economics</span><span class="skill-tag" data-lang="zh">募資</span><span class="skill-tag" data-lang="en">Fundraising</span><span class="skill-tag" data-lang="zh">團隊領導</span><span class="skill-tag" data-lang="en">Leadership</span></div>
+    </div></div>
+
+    <!-- ===== 工作經歷 ===== -->
+    <div class="section-alt"><div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">工作經歷</div><div class="section-title" data-lang="en">Work Experience</div>
+      <div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2023 – 至今</span><span data-lang="en">2023 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">創辦人</div><div class="timeline-role" data-lang="en">Founder</div><div class="timeline-company">xAI</div><div class="timeline-desc" data-lang="zh"><ul><li>2023 年成立人工智慧公司 xAI</li><li>推出對話式 AI「Grok」</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Founded the artificial-intelligence company xAI in 2023</li><li>Launched the conversational AI “Grok”</li></ul></div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2022 – 至今</span><span data-lang="en">2022 – present</span></span><span class="timeline-location"><span data-lang="zh">美國舊金山</span><span data-lang="en">San Francisco, USA</span></span></div><div class="timeline-role" data-lang="zh">擁有者、執行董事長暨技術長</div><div class="timeline-role" data-lang="en">Owner, Executive Chairman &amp; CTO</div><div class="timeline-company" data-lang="zh">X（原 Twitter）</div><div class="timeline-company" data-lang="en">X (formerly Twitter)</div><div class="timeline-desc" data-lang="zh"><ul><li>2022 年 10 月以約 440 億美元收購 Twitter</li><li>2023 年將平台更名為 X</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Acquired Twitter for about US$44 billion in October 2022</li><li>Rebranded the platform as X in 2023</li></ul></div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2016 – 至今</span><span data-lang="en">2016 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">共同創辦人</div><div class="timeline-role" data-lang="en">Co-founder</div><div class="timeline-company">Neuralink</div><div class="timeline-desc" data-lang="zh"><ul><li>共同創辦腦機介面公司，開發植入式腦機介面裝置</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Co-founded a company developing implantable brain–computer interfaces</li></ul></div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2016 – 至今</span><span data-lang="en">2016 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">創辦人</div><div class="timeline-role" data-lang="en">Founder</div><div class="timeline-company">The Boring Company</div><div class="timeline-desc" data-lang="zh"><ul><li>成立隧道工程公司，目標是降低挖掘隧道的成本</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Started a tunnelling company aimed at lowering the cost of digging tunnels</li></ul></div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2004 – 至今</span><span data-lang="en">2004 – present</span></span><span class="timeline-location"><span data-lang="zh">美國德州奧斯汀</span><span data-lang="en">Austin, Texas, USA</span></span></div><div class="timeline-role" data-lang="zh">執行長（2008 年起）；2004 年以董事長身分加入</div><div class="timeline-role" data-lang="en">CEO (since 2008); joined as Chairman in 2004</div><div class="timeline-company">Tesla</div><div class="timeline-desc" data-lang="zh"><ul><li>2004 年領投 A 輪募資並出任董事長，2008 年接任執行長</li><li>陸續推出 Roadster（2008）、Model S（2012）、Model 3（2017）、Model Y（2020）</li><li>2016 年收購 SolarCity，把業務擴展到太陽能與儲能</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Led the Series A round and became Chairman in 2004; took over as CEO in 2008</li><li>Launched the Roadster (2008), Model S (2012), Model 3 (2017) and Model Y (2020)</li><li>Acquired SolarCity in 2016, expanding into solar and energy storage</li></ul></div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2002 – 至今</span><span data-lang="en">2002 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">創辦人、執行長暨首席工程師</div><div class="timeline-role" data-lang="en">Founder, CEO &amp; Chief Engineer</div><div class="timeline-company">SpaceX</div><div class="timeline-desc" data-lang="zh"><ul><li>2008 年 Falcon 1 成為第一枚進入軌道的民間研發液態燃料火箭</li><li>2012 年 Dragon 成為第一艘與國際太空站對接的商業太空船</li><li>2015 年首次讓軌道級火箭的第一節成功垂直降落回收</li><li>2020 年以 Crew Dragon 載送 NASA 太空人前往國際太空站</li><li>建置衛星網路服務 Starlink</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Falcon 1 became the first privately developed liquid-fuel rocket to reach orbit (2008)</li><li>Dragon became the first commercial spacecraft to dock with the International Space Station (2012)</li><li>First propulsive landing of an orbital-class rocket booster (2015)</li><li>Flew NASA astronauts to the ISS aboard Crew Dragon (2020)</li><li>Built the Starlink satellite internet service</li></ul></div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1999 – 2002</span></span><span class="timeline-location"><span data-lang="zh">美國加州帕羅奧圖</span><span data-lang="en">Palo Alto, California, USA</span></span></div><div class="timeline-role" data-lang="zh">共同創辦人</div><div class="timeline-role" data-lang="en">Co-founder</div><div class="timeline-company" data-lang="zh">X.com／PayPal</div><div class="timeline-company" data-lang="en">X.com / PayPal</div><div class="timeline-desc" data-lang="zh"><ul><li>1999 年共同創辦線上金融服務公司 X.com</li><li>2000 年與 Confinity 合併，後來更名為 PayPal</li><li>2002 年 eBay 以 15 億美元收購 PayPal</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Co-founded the online financial services company X.com in 1999</li><li>Merged with Confinity in 2000; the company was later renamed PayPal</li><li>PayPal was acquired by eBay for US$1.5 billion in 2002</li></ul></div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1995 – 1999</span></span><span class="timeline-location"><span data-lang="zh">美國加州帕羅奧圖</span><span data-lang="en">Palo Alto, California, USA</span></span></div><div class="timeline-role" data-lang="zh">共同創辦人</div><div class="timeline-role" data-lang="en">Co-founder</div><div class="timeline-company">Zip2</div><div class="timeline-desc" data-lang="zh"><ul><li>共同創辦 Zip2，替報社提供線上城市指南與地圖軟體</li><li>1999 年 Compaq 以約 3.07 億美元收購 Zip2</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Co-founded Zip2, which provided online city guides and mapping software to newspapers</li><li>Zip2 was acquired by Compaq for about US$307 million in 1999</li></ul></div></div>
+
+    </div></div></div>
+
+    <!-- ===== 學歷 ===== -->
+    <div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">學歷</div><div class="section-title" data-lang="en">Education</div>
+      <div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1992 – 1997</span></span><span class="timeline-location"><span data-lang="zh">美國費城</span><span data-lang="en">Philadelphia, USA</span></span></div><div class="timeline-role" data-lang="zh">物理學學士、經濟學學士（華頓商學院）</div><div class="timeline-role" data-lang="en">B.A. in Physics; B.S. in Economics (Wharton School)</div><div class="timeline-company" data-lang="zh">賓夕法尼亞大學</div><div class="timeline-company" data-lang="en">University of Pennsylvania</div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1995</span></span><span class="timeline-location"><span data-lang="zh">美國加州</span><span data-lang="en">California, USA</span></span></div><div class="timeline-role" data-lang="zh">材料科學博士班（入學兩天後離開，投入創業）</div><div class="timeline-role" data-lang="en">Ph.D. programme in materials science (left after two days to start a company)</div><div class="timeline-company" data-lang="zh">史丹佛大學</div><div class="timeline-company" data-lang="en">Stanford University</div></div>
+<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1990 – 1992</span></span><span class="timeline-location"><span data-lang="zh">加拿大安大略省京斯頓</span><span data-lang="en">Kingston, Ontario, Canada</span></span></div><div class="timeline-role" data-lang="zh">大學部（之後轉學至賓夕法尼亞大學）</div><div class="timeline-role" data-lang="en">Undergraduate studies (transferred to the University of Pennsylvania)</div><div class="timeline-company" data-lang="zh">皇后大學</div><div class="timeline-company" data-lang="en">Queen&#x27;s University</div></div>
+
+    </div></div>
+
+    <!-- ===== 語言 ===== -->
+    <div class="section-alt"><div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">語言</div><div class="section-title" data-lang="en">Languages</div>
+      <div class="languages-grid"><div class="lang-card"><div class="name" data-lang="zh">英文</div><div class="name" data-lang="en">English</div><div class="level" data-lang="zh">母語</div><div class="level" data-lang="en">Native</div><div class="lang-dots"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div></div></div>
+    </div></div></div>
+
+    <!-- ===== 其他 ===== -->
+    <div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">其他</div><div class="section-title" data-lang="en">Other</div>
+      <div class="extras-list"><div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">1971 年生於南非普利托利亞</span><span data-lang="en">Born in Pretoria, South Africa, in 1971</span></div><div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">2015 年共同創辦 OpenAI，2018 年離開董事會</span><span data-lang="en">Co-founded OpenAI in 2015; left its board in 2018</span></div><div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">2006 年起擔任 SolarCity 董事長，直到 2016 年併入 Tesla</span><span data-lang="en">Chairman of SolarCity from 2006 until its 2016 merger into Tesla</span></div></div>
+    </div></div>
+
+    <!-- ===== 重要里程碑 ===== -->
+    <div class="section-alt"><div class="container"><div class="section">
+      <div class="section-title" data-lang="zh">重要里程碑</div><div class="section-title" data-lang="en">Milestones</div>
+      <div class="refs-grid"><div class="ref-card"><div class="ref-header"><div class="ref-name">1999</div><div class="ref-company" data-lang="zh">Zip2 由 Compaq 收購</div><div class="ref-company" data-lang="en">Zip2 acquired by Compaq</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2002</div><div class="ref-company" data-lang="zh">PayPal 由 eBay 收購；創辦 SpaceX</div><div class="ref-company" data-lang="en">PayPal acquired by eBay; founded SpaceX</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2008</div><div class="ref-company" data-lang="zh">Falcon 1 進入軌道；接任 Tesla 執行長</div><div class="ref-company" data-lang="en">Falcon 1 reaches orbit; becomes Tesla CEO</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2012</div><div class="ref-company" data-lang="zh">Dragon 與國際太空站對接；Model S 上市</div><div class="ref-company" data-lang="en">Dragon docks with the ISS; Model S launches</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2015</div><div class="ref-company" data-lang="zh">火箭第一節首次成功降落回收</div><div class="ref-company" data-lang="en">First landing of an orbital booster</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2020</div><div class="ref-company" data-lang="zh">Crew Dragon 首次載人飛行</div><div class="ref-company" data-lang="en">First crewed Crew Dragon flight</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2022</div><div class="ref-company" data-lang="zh">收購 Twitter</div><div class="ref-company" data-lang="en">Acquires Twitter</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2023</div><div class="ref-company" data-lang="zh">成立 xAI</div><div class="ref-company" data-lang="en">Founds xAI</div></div></div></div>
+    </div></div></div>
+
+    <footer class="footer">
+      <span data-lang="zh">教學用範例履歷，依公開資料整理，並非本人製作或授權。</span><span data-lang="en">Sample résumé for teaching, compiled from public information; not made or endorsed by the person shown.</span>
+    </footer>
+
+    <script>
+      var TITLE = { zh: "伊隆・馬斯克｜履歷範例", en: "Elon Musk – Sample Résumé" };
+      // 語言切換
+      function setLang(lang) {
+        document.body.classList.toggle("en", lang === "en");
+        document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+        document.getElementById("btnZh").classList.toggle("active", lang !== "en");
+        document.getElementById("btnEn").classList.toggle("active", lang === "en");
+        document.title = lang === "en" ? TITLE.en : TITLE.zh;
+        localStorage.setItem("lang", lang);
+      }
+      // 深淺色切換
+      function toggleTheme() {
+        var isLight = document.body.classList.toggle("light");
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+        updateThemeButton(isLight);
+      }
+      function updateThemeButton(isLight) {
+        var icon = document.getElementById("themeIcon");
+        var labelZh = document.getElementById("themeLabel");
+        var labelEn = document.getElementById("themeLabelEn");
+        if (isLight) {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>';
+          labelZh.textContent = "深色模式";
+          labelEn.textContent = "Dark mode";
+        } else {
+          icon.innerHTML = '<path d="M12 7a5 5 0 100 10A5 5 0 0012 7zM2 13h2a1 1 0 000-2H2a1 1 0 000 2zm18 0h2a1 1 0 000-2h-2a1 1 0 000 2zM11 2v2a1 1 0 002 0V2a1 1 0 00-2 0zm0 18v2a1 1 0 002 0v-2a1 1 0 00-2 0zM5.99 4.58a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06z"/>';
+          labelZh.textContent = "淺色模式";
+          labelEn.textContent = "Light mode";
+        }
+      }
+      // 聯絡視窗
+      function openContactModal() {
+        document.getElementById("contactModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeContactModal() {
+        document.getElementById("contactModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeContactModal();
+      });
+      // 還原上次的設定
+      (function () {
+        if (localStorage.getItem("theme") === "light") {
+          document.body.classList.add("light");
+          updateThemeButton(true);
+        }
+        if (localStorage.getItem("lang") === "en") setLang("en");
+      })();
+    </script>
+  </body>
+</html>
