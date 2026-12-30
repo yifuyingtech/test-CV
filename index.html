@@ -1094,9 +1094,11 @@
               var p = grouped.profile[0];
               var h1 = document.querySelector(".hero h1");
               if (h1 && (p.title_zh || p.title_en)) {
+                var greetZh = p.date_zh || "你好，我是";
+                var greetEn = p.date_en || "Hi, I'm";
                 h1.innerHTML =
-                  '<span data-lang="zh">你好，我是<br /><span>' + esc(p.title_zh || p.title_en) + '。</span></span>' +
-                  '<span data-lang="en">Hi, I\'m<br /><span>' + esc(p.title_en || p.title_zh) + '.</span></span>';
+                  '<span data-lang="zh">' + esc(greetZh) + '<br /><span>' + esc(p.title_zh || p.title_en) + '。</span></span>' +
+                  '<span data-lang="en">' + esc(greetEn) + '<br /><span>' + esc(p.title_en || p.title_zh) + '.</span></span>';
               }
               var pZh = document.querySelector('.hero p[data-lang="zh"]');
               var pEn = document.querySelector('.hero p[data-lang="en"]');
